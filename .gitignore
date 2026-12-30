@@ -1,0 +1,16 @@
+/dist/
+/build/
+/local/
+*.pem
+*.pfx
+*.key
+*.dpapi
+*.hsbackup
+*.tdb
+*.tar.gz
+*.zip
+*.exe
+*.log
+.env*
+*.local.json
+*.secret

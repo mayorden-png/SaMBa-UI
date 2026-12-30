@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeServer — SaMBa UI</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 64x64">
+  <link rel="stylesheet" href="/panel.css">
+  <script defer src="/panel.js"></script>
+</head>
+<body>
+  <header>
+    <h1>SaMBa UI <small>2.3.5</small></h1>
+    <div class="actions"><a href="/dashboard/">Новый обзор</a><button id="theme" type="button">Светлая тема</button><button id="refresh" type="button">Обновить</button><button id="logout" type="button" hidden>Выйти</button></div>
+  </header>
+  <div class="layout">
+  <nav aria-label="Разделы панели">
+    <a href="#overview">Обзор</a><a href="#resources-title">Сетевые папки</a>
+    <a href="#accounts-title">Пользователи</a><a href="#access-title">Права доступа</a>
+    <a href="#clients-title">Подключения</a><a href="#storage-title">Накопители</a>
+    <a href="#monitor-title">Статистика</a><a href="#tools-title">Журнал и копии</a><a href="#security-title" id="security-link" hidden>Настройки</a>
+    <a href="/source.zip">Исходники сборки · AGPL-3.0</a>
+  </nav>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <form id="login" hidden>
+      <h2>Вход в панель</h2>
+      <div class="fields">
+        <label>Пользователь <input name="user" required autocomplete="username"></label>
+        <label>Пароль <input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      </div>
+      <button type="submit">Войти</button>
+    </form>
+    <div id="dashboard" hidden>
+    <p id="mode" hidden></p>
+    <section aria-labelledby="overview"><h2 id="overview">Обзор</h2><dl id="summary"></dl></section>
+    <section aria-labelledby="resources-title">
+      <h2 id="resources-title">Сетевые папки</h2>
+      <div class="table-wrap">
+        <table><thead><tr><th>Ресурс</th><th>Путь</th><th>Доступ</th><th></th></tr></thead><tbody id="shares"></tbody></table>
+      </div>
+      <form id="share">
+        <h3 id="share-title">Новый ресурс</h3>
+        <div class="fields">
+          <label>Имя <input name="name" required pattern="[A-Za-z][A-Za-z0-9_-]{0,31}"></label>
+          <label id="path-field">Существующий каталог MEDIA <input name="path" required></label>
+        </div>
+        <fieldset><legend>Права SMB</legend><div id="permissions" class="permissions"></div></fieldset>
+        <p>Права файловой системы задаются отдельно.</p>
+        <div class="actions"><button type="submit">Применить права</button><button type="button" id="new-share">Новый ресурс</button></div>
+      </form>
+      <details id="media-browser" hidden>
+        <summary>Проводник MEDIA</summary>
+        <p id="media-path"></p>
+        <div class="actions"><button id="media-up" type="button">Выше</button><button id="media-select" type="button">Выбрать каталог</button></div>
+        <ul id="media-list"></ul>
+        <form id="media-mkdir"><label>Новая папка <input name="name" required pattern="[A-Za-z][A-Za-z0-9_\\-]{0,31}"></label> <button type="submit">Создать</button></form>
+      </details>
+    </section>
+    <section aria-labelledby="accounts-title">
+      <h2 id="accounts-title">Пользователи SMB</h2>
+      <p id="accounts"></p>
+      <form id="account">
+        <div class="fields">
+          <label>Учётная запись <input name="user" required pattern="[A-Za-z][A-Za-z0-9_-]{0,31}"></label>
+          <label>Операция
+            <select name="action"><option value="password">Сменить пароль</option><option value="enroll">Добавить из локальной записи Entware</option><option value="disable">Отключить</option><option value="enable">Включить</option></select>
+          </label>
+          <label id="password-field">Новый пароль <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256"></label>
+        </div>
+        <button type="submit">Применить</button>
+      </form>
+    </section>
+    <section aria-labelledby="access-title"><h2 id="access-title">Права доступа SMB</h2>
+      <p>Показаны права SMB. Фактический доступ также зависит от прав файловой системы.</p>
+      <div class="table-wrap"><table id="access"></table></div>
+    </section>
+    <section aria-labelledby="monitor-title">
+      <h2 id="monitor-title">Статистика</h2>
+      <dl id="monitor"></dl>
+    </section>
+    <section aria-labelledby="storage-title"><h2 id="storage-title">Накопители</h2><dl id="storage"></dl></section>
+    <section aria-labelledby="clients-title">
+      <h2 id="clients-title">Подключённые клиенты</h2>
+      <pre id="clients"></pre>
+    </section>
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title">Журнал и резервная копия</h2>
+      <div class="actions"><button id="show-log" type="button">Обновить журнал</button><button id="backup" type="button">Сохранить копию smb.conf</button></div>
+      <form id="portable" hidden>
+        <div class="fields"><label>Отдельный пароль копии <input name="password" type="password" minlength="14" maxlength="256" autocomplete="new-password" required></label></div>
+        <label><input name="full" type="checkbox" checked> Включить базу пользователей SMB, учётные записи панели и сценарии запуска</label>
+        <div class="actions"><button type="submit">Скачать зашифрованную копию</button></div>
+      </form>
+      <pre id="logs" hidden></pre>
+    </section>
+    <section id="security" aria-labelledby="security-title" hidden>
+      <h2 id="security-title">Пароль панели</h2>
+      <form id="change-password">
+        <div class="fields">
+          <label>Текущий пароль <input name="current" type="password" maxlength="256" autocomplete="current-password" required></label>
+          <label>Новый пароль <input name="password" type="password" minlength="14" maxlength="256" autocomplete="new-password" required></label>
+        </div>
+        <button type="submit">Сменить пароль</button>
+      </form>
+    </section>
+    </div>
+  </main>
+  </div>
+</body>
+</html>

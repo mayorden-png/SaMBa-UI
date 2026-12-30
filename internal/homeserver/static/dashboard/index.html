@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeServer — SaMBa UI</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 64x64">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="workspace21.css">
+<script src="explorer.js" defer></script>
+<link rel="stylesheet" href="workspace22.css">
+<link rel="stylesheet" href="panel231.css">
+<script src="workspace22.js" defer></script>
+<script src="files22.js" defer></script>
+<script src="panel.js" defer></script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview" aria-label="HomeServer, SaMBa UI — обзор">
+    <span class="brand-mark" data-icon="server"></span>
+    <span><strong>HomeServer</strong><small>SaMBa UI <span class="build-number" id="panel-build">2.3.5</span></small></span>
+  </a>
+  <nav id="navigation" aria-label="Разделы"></nav>
+  <div class="sidebar-foot">
+    <span class="dot"></span>
+    <span><strong>HomeServer</strong><small id="hardware-model"></small><small id="server-ip"></small></span>
+  </div>
+</aside>
+<main>
+  <header class="topbar">
+    <div class="top-left">
+      <button id="menu" class="icon-button mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Открыть меню" data-icon="menu"></button>
+      <span class="mobile-brand">HomeServer<small>SaMBa UI <span class="build-number" id="mobile-panel-build"></span></small></span>
+      <span class="preview-label" id="environment" hidden>Демо · локальная копия</span>
+    </div>
+    <div class="top-actions">
+      <button id="theme" class="icon-button" type="button" aria-label="Светлая тема" data-icon="sun"></button>
+      <button id="sign-in" class="button" type="button" hidden>Войти</button>
+      <a class="button" id="legacy-link" href="/">Текущая панель</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <header class="page-header">
+      <div>
+        <h1 id="page-title">Обзор</h1>
+        <p id="page-summary">Состояние файлового сервера</p>
+      </div>
+      <span id="mode" class="badge"><span data-icon="eye"></span>Просмотр</span>
+    </header>
+    <p id="load-status" role="status" hidden></p><div id="view"></div>
+  </div>
+</main>
+<template id="release-notes-235"><details class="release-notes" open><summary>Что нового в SaMBa UI 2.3.5</summary><ul><li>TorrServer · во время работы торрента при отсутствии скоростей в API панель использует разницу счётчиков приёма и отдачи между соседними замерами. Если счётчик отсутствует, скорость остаётся неизвестной. Статус «В работе» отличает активный торрент без текущего обмена от ошибки соединения.</li><li>В активности приложений показана одна строка Samba4. Перейдите по стрелке к «Подключениям», чтобы увидеть трафик по IP.</li></ul></details></template>
+<template id="release-notes-234"><details class="release-notes"><summary>Что нового в SaMBa UI 2.3.4</summary><ul><li>Статистика Samba4 по IP в «Активности приложений» и «Подключениях». Приём и отдача со стороны сервера обновляются каждые 5 с. Объём доступен за 5 минут, час и сутки. Источник — сетевые счётчики TCP 445, включая служебный трафик. История хранится в памяти с запуска панели. Первый замер нового соединения задаёт точку отсчёта.</li></ul></details></template>
+<template id="release-notes-233"><details class="release-notes"><summary>Что нового в SaMBa UI 2.3.3</summary><ul><li>TorrServer показывает скорости и объёмы приёма и отдачи независимо. Пропущенный счётчик или сброс в одном направлении сохраняет показания другого. Прочерк означает отсутствие данных, ноль — измеренное значение.</li></ul></details></template>
+<template id="release-notes-232"><details class="release-notes"><summary>Что нового в SaMBa UI 2.3.2</summary><ul><li>Исправлен повторный учёт разделов SSD и исключено служебное хранилище роутера. Восстановлен сбор статистики qBittorrent и TorrServer при привязке API к локальному адресу сети.</li></ul></details></template>
+<template id="release-notes-231"><details class="release-notes"><summary>Что нового в SaMBa UI 2.3.1</summary><ul><li>Общий журнал с поиском, фильтрами и подробностями SMB.</li><li>Модель и адрес сервера в боковом меню. Время архива и журнала по часам устройства.</li><li>Проверка состава и совместимости перед восстановлением прав или конфигурации Samba4.</li><li>Переключатели обновлений и выравнивание полей резервного копирования.</li></ul></details></template>
+<template id="release-notes-230"><details class="release-notes"><summary>Что нового в SaMBa UI 2.3.0</summary><ul><li>Профили установки, проверка платформы, выбор тома и адресов доступа.</li><li>Выгрузка с паролем и без, предварительная проверка и возврат публикаций на совместимой установке.</li><li>Проверка подписанных обновлений, страховочный снимок и отдельный контроль запуска.</li><li>Журнал событий с фильтрами и выгрузкой.</li></ul></details></template>
+<template id="release-notes-223"><details class="release-notes"><summary>Что нового в SaMBa UI 2.2.3</summary><ul><li>Объёмы и скорости используют шаг 1024 от байтов до терабайтов, включая графики и файловый менеджер.</li><li>В «Накопителях» видны номинал SSD, распределение пространства и заполнение разделов. Доступное место учитывает резерв файловой системы.</li><li>В меню папки можно рассчитать размер её содержимого.</li></ul></details></template>
+<template id="release-notes-222"><details class="release-notes"><summary>Что нового в SaMBa UI 2.2.2</summary><ul><li>В активности приложений показаны состояние, скорости приёма и отдачи и оба объёма за период.</li><li>На iPhone у приложений в ожидании видны только название и состояние. Из строки Samba4 можно перейти к SMB-сеансам.</li><li>Недоступные дисковые счётчики скрыты. Пояснения открываются по кнопке «i».</li></ul></details></template>
+<template id="release-notes-221"><details class="release-notes"><summary>Что нового в SaMBa UI 2.2.1</summary><ul><li>Сетевые скорости и объёмы приложений показаны отдельно от дисковых операций. Указаны причины отсутствия замеров.</li><li>Раздельно показаны ёмкость SSD, раздела и файловой системы с точностью до 0,01 ТБ.</li></ul></details></template>
+<template id="release-notes-220"><details class="release-notes"><summary>Что нового в SaMBa UI 2.2.0</summary><ul><li>Семь пунктов меню. В «Статистике» доступны система, накопители и подключения.</li><li>Отдельные вкладки файлового менеджера и ресурсов SMB. Компактные панели, поиск, сортировка и выделение на iPhone.</li><li>Разделы группируются по физическому устройству. Для тома данных приведены графики чтения и записи, средние значения, пики и объёмы.</li><li>Настройки входа, оформления и резервного копирования собраны на одной странице. Вход с автозаполнением, показом пароля и необязательной сессией до 30 дней. Выход завершает текущий сеанс.</li></ul></details></template>
+<template id="release-notes-210">
+  <details class="release-notes">
+    <summary>Что нового в SaMBa UI 2.1.0</summary>
+    <ul>
+      <li><strong>Статистика.</strong> Симметричные графики CPU, RAM, чтения и записи тома. Выбор периода, текущая, средняя и пиковая скорость и объём дисковых операций. Обновление каждые 5 секунд.</li>
+      <li><strong>Сеть и диск.</strong> Сеансы SMB показаны отдельно от дисковых операций приложений. Когда счётчиков сеанса или тома нет, панель явно показывает недоступность данных.</li>
+      <li><strong>Сетевые папки.</strong> На ПК можно переключаться между деревом папок и двумя независимыми панелями. На iPhone доступна одна панель с множественным выделением и выбором папки назначения.</li>
+      <li><strong>Массовые операции.</strong> Загрузка, копирование, перемещение, удаление и скачивание ZIP. При конфликте имён существующий файл сохраняется.</li>
+      <li><strong>Права и потоки SMB.</strong> Копия наследует права папки назначения. Именованные потоки сохраняются и сверяются до удаления исходника при переносе.</li>
+    </ul>
+  </details>
+</template>
+<template id="release-notes-200">
+  <details class="release-notes">
+    <summary>Что нового в SaMBa UI 2.0.0</summary>
+    <ul>
+      <li><strong>Управление.</strong> Прямой вход по HTTPS. Без входа доступен просмотр, под администратором — управление ресурсами, пользователями и правами. Резервный вход через SSH-туннель сохранён.</li>
+      <li><strong>Файлы.</strong> В панели можно создавать папки, скачивать, загружать, копировать, перемещать, переименовывать и удалять файлы. При конфликте имён копирование и перемещение сохраняют существующий файл. Новые папки наследуют группу записи.</li>
+      <li><strong>Права SMB.</strong> У каждого ресурса своя группа записи. Панель обновляет её состав при изменении прав и отдельно оценивает чтение по правам файловой системы.</li>
+      <li><strong>Пользователи.</strong> Можно создать SMB-учётку, сменить пароль, отключить или включить доступ. Отключённую учётку можно удалить после проверки её прав и сеансов. Файлы пользователя сохраняются.</li>
+      <li><strong>Копии и откат.</strong> Полный зашифрованный архив включает конфигурацию, базу Samba, сценарии запуска, записи пользователей и групп и права тома. Журнал восстановления сохраняет состояние прав перед изменением.</li>
+      <li><strong>Мониторинг.</strong> Автообновление раз в 5 секунд можно отключить. Отдельно видны подключения к панели, сеансы SMB, загрузка CPU и RAM и чтение и запись на томе данных. Доступны журналы Samba и действий панели.</li>
+      <li><strong>Оформление.</strong> Версия программы видна в шапке и на «Обзоре». Архив исходников установленной сборки доступен в «Настройках».</li>
+    </ul>
+  </details>
+</template>
+<dialog id="login-dialog" aria-labelledby="login-title"><form id="login-form" method="post" action="/api/login" autocomplete="on">
+<div class="card-header"><h2 id="login-title">Вход в SaMBa UI</h2><button class="icon-button" type="button" id="login-cancel" aria-label="Закрыть" data-icon="close"></button></div>
+<div class="fields"><label>Логин<input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus required></label>
+<label>Пароль<span class="login-input"><input id="login-key" name="password" type="password" autocomplete="current-password" required><button type="button" id="reveal-key" aria-label="Показать пароль" aria-pressed="false" data-icon="eye"></button></span></label>
+<label class="remember-login"><input type="checkbox" name="remember" value="yes"> Запомнить меня на 30 дней</label>
+<small class="muted">Только на личном устройстве. После выхода или перезапуска панели потребуется повторный вход.</small><p class="notice" role="alert" id="login-error" hidden></p></div>
+<div class="dialog-actions"><button class="button primary" type="submit">Войти</button></div></form></dialog>
+<dialog id="admin-dialog" aria-labelledby="admin-title">
+  <form id="admin-form">
+    <div class="card-header">
+      <h2 id="admin-title"></h2>
+      <button id="admin-close" class="icon-button" type="button" aria-label="Закрыть" data-icon="close"></button>
+    </div>
+    <div id="admin-body"></div>
+    <p id="admin-error" class="notice" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button primary" id="admin-submit" type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

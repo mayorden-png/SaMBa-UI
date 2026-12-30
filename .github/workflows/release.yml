@@ -1,0 +1,74 @@
+name: Build signed SaMBa UI
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: go test -mod=vendor ./...
+      - run: node scripts/audit.mjs
+      - run: node scripts/package.mjs dist --lab
+        env:
+          QUICK: '1'
+  sign:
+    needs: verify
+    environment: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          test -n "$SIGNING_SEED"
+          printf '%s' "$SIGNING_SEED" | env -u SIGNING_SEED node scripts/package.mjs dist
+        env:
+          SIGNING_SEED: ${{ secrets.SIGNING_SEED }}
+      - run: node scripts/verify.mjs dist
+        env:
+          SAMBA_UI_TRUSTED_KEY: ${{ vars.RELEASE_PUBLIC_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-assets
+          path: dist/
+          if-no-files-found: error
+  release:
+    needs: sign
+    permissions:
+      contents: write
+    environment: publication
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-assets
+          path: dist
+      - run: |
+          set -eu
+          test ! -f dist/LAB-ONLY
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create --draft "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "HomeServer — SaMBa UI $GITHUB_REF_NAME" --notes-file dist/CHANGELOG.md dist/*
+        env:
+          GH_TOKEN: ${{ github.token }}
