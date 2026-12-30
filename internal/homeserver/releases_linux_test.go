@@ -240,7 +240,12 @@ func TestUpgradeAndFailure230(t *testing.T) {
 		t.Fatal(e)
 	}
 	corrupt := filepath.Join(t.TempDir(), "corrupt")
-	mock230(t, corrupt, "2.3.1", key, bytesOld[:64])
+	var major, minor, patch int
+	if _, err := fmt.Sscanf(Version(), "%d.%d.%d", &major, &minor, &patch); err != nil {
+		t.Fatal(err)
+	}
+	candidate := fmt.Sprintf("%d.%d.%d", major, minor, patch+1)
+	mock230(t, corrupt, candidate, key, bytesOld[:64])
 	if e = buildStage(base, data, corrupt, false); e != nil {
 		t.Fatal(e)
 	}

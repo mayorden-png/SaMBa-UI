@@ -4,6 +4,23 @@
 
 **Локальный кандидат для стенда.** До проверки на оборудовании не применять к рабочей установке. Доступ администратора даёт возможность менять права и файлы. Используйте изолированный сегмент и HTTPS.
 
+## Как выглядит панель
+
+Скриншоты SaMBa UI 2.3.5 с демонстрационными данными. Нажмите на изображение, чтобы открыть его в полном размере.
+
+| ПК · светлая тема | ПК · тёмная тема |
+|:---:|:---:|
+| [![Обзор на ПК в светлой теме](docs/screenshots/desktop-light.png)](docs/screenshots/desktop-light.png) | [![Обзор на ПК в тёмной теме](docs/screenshots/desktop-dark.png)](docs/screenshots/desktop-dark.png) |
+
+| iPhone · светлая тема | iPhone · тёмная тема |
+|:---:|:---:|
+| [![Первый экран на iPhone в светлой теме](docs/screenshots/iphone-light-viewport.png)](docs/screenshots/iphone-light.png) | [![Первый экран на iPhone в тёмной теме](docs/screenshots/iphone-dark-viewport.png)](docs/screenshots/iphone-dark.png) |
+| [Вся страница](docs/screenshots/iphone-light.png) | [Вся страница](docs/screenshots/iphone-dark.png) |
+
+Мобильный вид снят в Chrome с эмуляцией экрана iPhone 13.
+
+## Документация
+
 - [Установка и первый вход](INSTALL.md) · [совместимость](COMPATIBILITY.md) · [переход со старой установки](MIGRATION.md)
 - [Восстановление](RECOVERY.md) · [изменения](CHANGELOG.md) · [испытания](ROADMAP_2.3.0.md) · [сборка](DEVELOPMENT.md)
 

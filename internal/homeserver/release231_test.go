@@ -58,19 +58,24 @@ func TestHistory231(t *testing.T) {
 		return
 	} // ACL-only Windows has no POSIX private mode. Persistence is exercised on Linux.
 	restored := Server{}
-	restored.product.events.init(t.TempDir())
+	dir := t.TempDir()
+	if err := os.Chmod(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	restored.product.events.init(dir)
 	for i := 0; i < 260; i++ {
 		restored.event("users", "warning", "Повтор", "")
 	}
 	next := Server{}
-	next.product.events.init(filepathDir231(restored.product.events.path))
+	if restored.product.events.failed {
+		t.Fatal("event history was not persisted")
+	}
+	next.product.events.init(dir)
 	if len(next.product.events.rows) != 256 {
 		t.Fatal(len(next.product.events.rows))
 	}
 }
-func filepathDir231(file string) string {
-	return file[:strings.LastIndex(file, string(os.PathSeparator))]
-}
+
 func TestTransaction231(t *testing.T) {
 	m, b := fixture223(t)
 	files, e := os.ReadDir(m.root)
