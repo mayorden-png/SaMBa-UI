@@ -6,6 +6,9 @@
 
 ## Как выглядит панель
 
+<details>
+<summary>Показать скриншоты на ПК и iPhone</summary>
+
 Скриншоты SaMBa UI 2.3.5 с демонстрационными данными. Нажмите на изображение, чтобы открыть его в полном размере.
 
 | ПК · светлая тема | ПК · тёмная тема |
@@ -34,6 +37,8 @@
 | ПК | iPhone |
 |:---:|:---:|
 | [<img src="docs/screenshots/desktop-journal-dark.png" alt="Журнал событий на ПК" width="760">](docs/screenshots/desktop-journal-dark.png) | [<img src="docs/screenshots/iphone-journal-dark.png" alt="Журнал событий на iPhone" width="190">](docs/screenshots/iphone-journal-dark.png) |
+
+</details>
 
 ## Документация
 
