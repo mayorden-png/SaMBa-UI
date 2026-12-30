@@ -17,7 +17,11 @@
 | [![Первый экран на iPhone в светлой теме](docs/screenshots/iphone-light-viewport.png)](docs/screenshots/iphone-light.png) | [![Первый экран на iPhone в тёмной теме](docs/screenshots/iphone-dark-viewport.png)](docs/screenshots/iphone-dark.png) |
 | [Вся страница](docs/screenshots/iphone-light.png) | [Вся страница](docs/screenshots/iphone-dark.png) |
 
-Мобильный вид снят в Chrome с эмуляцией экрана iPhone 13.
+| Раздел | ПК | iPhone |
+|---|---|---|
+| Система и активность приложений | [Открыть](docs/screenshots/desktop-system-dark.png) | [Открыть](docs/screenshots/iphone-system-dark.png) |
+| Накопители | [Открыть](docs/screenshots/desktop-storage-light.png) | [Открыть](docs/screenshots/iphone-storage-light.png) |
+| Журнал событий | [Открыть](docs/screenshots/desktop-journal-dark.png) | [Открыть](docs/screenshots/iphone-journal-dark.png) |
 
 ## Документация
 
