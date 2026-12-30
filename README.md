@@ -17,11 +17,23 @@
 | [![Первый экран на iPhone в светлой теме](docs/screenshots/iphone-light-viewport.png)](docs/screenshots/iphone-light.png) | [![Первый экран на iPhone в тёмной теме](docs/screenshots/iphone-dark-viewport.png)](docs/screenshots/iphone-dark.png) |
 | [Вся страница](docs/screenshots/iphone-light.png) | [Вся страница](docs/screenshots/iphone-dark.png) |
 
-| Раздел | ПК | iPhone |
-|---|---|---|
-| Система и активность приложений | [Открыть](docs/screenshots/desktop-system-dark.png) | [Открыть](docs/screenshots/iphone-system-dark.png) |
-| Накопители | [Открыть](docs/screenshots/desktop-storage-light.png) | [Открыть](docs/screenshots/iphone-storage-light.png) |
-| Журнал событий | [Открыть](docs/screenshots/desktop-journal-dark.png) | [Открыть](docs/screenshots/iphone-journal-dark.png) |
+### Система и активность приложений
+
+| ПК | iPhone |
+|:---:|:---:|
+| [<img src="docs/screenshots/desktop-system-dark.png" alt="Система и активность приложений на ПК" width="760">](docs/screenshots/desktop-system-dark.png) | [<img src="docs/screenshots/iphone-system-dark.png" alt="Система и активность приложений на iPhone" width="190">](docs/screenshots/iphone-system-dark.png) |
+
+### Накопители
+
+| ПК | iPhone |
+|:---:|:---:|
+| [<img src="docs/screenshots/desktop-storage-light.png" alt="Накопители на ПК" width="760">](docs/screenshots/desktop-storage-light.png) | [<img src="docs/screenshots/iphone-storage-light.png" alt="Накопители на iPhone" width="190">](docs/screenshots/iphone-storage-light.png) |
+
+### Журнал событий
+
+| ПК | iPhone |
+|:---:|:---:|
+| [<img src="docs/screenshots/desktop-journal-dark.png" alt="Журнал событий на ПК" width="760">](docs/screenshots/desktop-journal-dark.png) | [<img src="docs/screenshots/iphone-journal-dark.png" alt="Журнал событий на iPhone" width="190">](docs/screenshots/iphone-journal-dark.png) |
 
 ## Документация
 
